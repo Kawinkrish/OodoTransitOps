@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>Add Fuel Record</h2>
+
+<form method="POST">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<label>Vehicle</label>
+
+<select class="form-select mb-3" name="vehicle_id">
+
+{% for vehicle in vehicles %}
+<option value="{{ vehicle.id }}">
+{{ vehicle.vehicle_number }}
+</option>
+{% endfor %}
+
+</select>
+
+<input class="form-control mb-3"
+name="litres"
+placeholder="Fuel Litres"
+required>
+
+<input class="form-control mb-3"
+name="price_per_litre"
+placeholder="Price Per Litre"
+required>
+
+<input class="form-control mb-3"
+name="fuel_station"
+placeholder="Fuel Station">
+
+<button class="btn btn-success">
+
+Save Fuel Record
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

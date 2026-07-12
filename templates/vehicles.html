@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between mb-3">
+
+<h2>Vehicles</h2>
+
+<a href="{{ url_for('vehicles.add') }}" class="btn btn-success">
+
++ Add Vehicle
+
+</a>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<table class="table table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Vehicle No</th>
+<th>Type</th>
+<th>Brand</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for vehicle in vehicles %}
+
+<tr>
+
+<td>{{ vehicle.id }}</td>
+
+<td>{{ vehicle.vehicle_number }}</td>
+
+<td>{{ vehicle.vehicle_type }}</td>
+
+<td>{{ vehicle.brand }}</td>
+
+<td>{{ vehicle.status }}</td>
+
+<td>
+
+<a href="{{ url_for('vehicles.edit', id=vehicle.id) }}" class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a href="{{ url_for('vehicles.delete', id=vehicle.id) }}"
+
+class="btn btn-danger btn-sm"
+
+onclick="return confirm('Delete Vehicle?')">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

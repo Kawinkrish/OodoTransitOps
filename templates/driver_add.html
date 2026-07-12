@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Add Driver</h2>
+
+<form method="POST">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<input class="form-control mb-3" name="name" placeholder="Driver Name" required>
+
+<input class="form-control mb-3" name="license_number" placeholder="License Number" required>
+
+<input class="form-control mb-3" name="phone" placeholder="Phone">
+
+<input class="form-control mb-3" name="address" placeholder="Address">
+
+<input class="form-control mb-3" name="experience" placeholder="Experience">
+
+<select class="form-control mb-3" name="status">
+
+<option>Available</option>
+
+<option>On Trip</option>
+
+<option>Leave</option>
+
+</select>
+
+<button class="btn btn-primary">
+
+Save Driver
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+{% endblock %}

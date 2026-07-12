@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Edit Driver</h2>
+
+<form method="POST">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<input
+class="form-control mb-3"
+name="name"
+value="{{ driver.name }}">
+
+<input
+class="form-control mb-3"
+name="license_number"
+value="{{ driver.license_number }}">
+
+<input
+class="form-control mb-3"
+name="phone"
+value="{{ driver.phone }}">
+
+<input
+class="form-control mb-3"
+name="address"
+value="{{ driver.address }}">
+
+<input
+class="form-control mb-3"
+name="experience"
+value="{{ driver.experience }}">
+
+<select
+class="form-control mb-3"
+name="status">
+
+<option>{{ driver.status }}</option>
+
+<option>Available</option>
+
+<option>On Trip</option>
+
+<option>Leave</option>
+
+</select>
+
+<button class="btn btn-success">
+
+Update Driver
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+{% endblock %}
