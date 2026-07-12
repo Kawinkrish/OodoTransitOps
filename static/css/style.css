@@ -1,0 +1,36 @@
+/* ===== TABLE FIX ===== */
+
+.dark-mode table{
+    background:#1f1f1f !important;
+    color:#ffffff !important;
+}
+
+.dark-mode thead{
+    background:#2b2b2b !important;
+}
+
+.dark-mode thead th{
+    color:#ffffff !important;
+}
+
+.dark-mode tbody{
+    background:#1f1f1f !important;
+}
+
+.dark-mode tbody tr{
+    background:#1f1f1f !important;
+}
+
+.dark-mode tbody td{
+    background:#1f1f1f !important;
+    color:#ffffff !important;
+    border-color:#444 !important;
+}
+
+.dark-mode table-striped tbody tr:nth-of-type(odd){
+    background:#252525 !important;
+}
+
+.dark-mode table-hover tbody tr:hover{
+    background:#333333 !important;
+}

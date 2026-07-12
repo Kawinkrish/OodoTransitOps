@@ -4,185 +4,340 @@
 
 <div class="container-fluid">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-        <div>
-            <h2 class="fw-bold">Fleet Management Dashboard</h2>
-            <p class="text-muted">Monitor your entire fleet from one place.</p>
-        </div>
+<div>
 
-        <a href="/logout" class="btn btn-danger">
-            Logout
-        </a>
+<h2 class="fw-bold text-primary">🚍 TransitOps Dashboard</h2>
 
-    </div>
+<p class="text-muted fs-5">
 
-    <div class="row g-4">
+Professional Fleet Management System
 
-        <div class="col-lg-3 col-md-6">
+</p>
 
-            <div class="card dashboard-card bg-primary text-white shadow">
+</div>
 
-                <div class="card-body">
+</div>
 
-                    <h6>Total Drivers</h6>
+<div class="row g-4">
 
-                    <h1>{{ total_drivers }}</h1>
+<div class="col-lg-3 col-md-6">
 
-                </div>
+<div class="card dashboard-card bg-primary text-white shadow">
 
-            </div>
+<div class="card-body text-center">
 
-        </div>
+<h6>Total Drivers</h6>
 
-        <div class="col-lg-3 col-md-6">
+<h1>{{ total_drivers }}</h1>
 
-            <div class="card dashboard-card bg-success text-white shadow">
+</div>
 
-                <div class="card-body">
+</div>
 
-                    <h6>Total Vehicles</h6>
+</div>
 
-                    <h1>{{ total_vehicles }}</h1>
+<div class="col-lg-3 col-md-6">
 
-                </div>
+<div class="card dashboard-card bg-success text-white shadow">
 
-            </div>
+<div class="card-body text-center">
 
-        </div>
+<h6>Total Vehicles</h6>
 
-        <div class="col-lg-3 col-md-6">
+<h1>{{ total_vehicles }}</h1>
 
-            <div class="card dashboard-card bg-warning text-dark shadow">
+</div>
 
-                <div class="card-body">
+</div>
 
-                    <h6>Total Trips</h6>
+</div>
 
-                    <h1>{{ total_trips }}</h1>
+<div class="col-lg-3 col-md-6">
 
-                </div>
+<div class="card dashboard-card bg-warning shadow">
 
-            </div>
+<div class="card-body text-center">
 
-        </div>
+<h6>Total Trips</h6>
 
-        <div class="col-lg-3 col-md-6">
+<h1>{{ total_trips }}</h1>
 
-            <div class="card dashboard-card bg-danger text-white shadow">
+</div>
 
-                <div class="card-body">
+</div>
 
-                    <h6>Maintenance</h6>
+</div>
 
-                    <h1>{{ total_maintenance }}</h1>
+<div class="col-lg-3 col-md-6">
 
-                </div>
+<div class="card dashboard-card bg-danger text-white shadow">
 
-            </div>
+<div class="card-body text-center">
 
-        </div>
+<h6>Maintenance</h6>
 
-    </div>
+<h1>{{ total_maintenance }}</h1>
 
-    <div class="row mt-5">
+</div>
 
-        <div class="col-lg-8">
+</div>
 
-            <div class="card shadow">
+</div>
 
-                <div class="card-header">
+</div>
 
-                    <h4>Quick Access</h4>
+<div class="row mt-5">
 
-                </div>
+<div class="col-12">
 
-                <div class="card-body">
+<div class="card shadow">
 
-                    <div class="row g-3">
+<div class="card-header">
 
-                        <div class="col-md-4">
-                            <a href="/drivers/" class="btn btn-outline-primary w-100 p-3">
-                                Drivers
-                            </a>
-                        </div>
+<h4>⚡ Quick Actions</h4>
 
-                        <div class="col-md-4">
-                            <a href="/vehicles/" class="btn btn-outline-success w-100 p-3">
-                                Vehicles
-                            </a>
-                        </div>
+</div>
 
-                        <div class="col-md-4">
-                            <a href="/trips/" class="btn btn-outline-warning w-100 p-3">
-                                Trips
-                            </a>
-                        </div>
+<div class="card-body">
 
-                        <div class="col-md-6">
-                            <a href="/fuel/" class="btn btn-outline-info w-100 p-3">
-                                Fuel Records
-                            </a>
-                        </div>
+<div class="row g-3">
 
-                        <div class="col-md-6">
-                            <a href="/maintenance/" class="btn btn-outline-danger w-100 p-3">
-                                Maintenance
-                            </a>
-                        </div>
+<div class="col-md-2">
 
-                    </div>
+<a href="/drivers/" class="btn btn-outline-primary w-100">
 
-                </div>
+Drivers
 
-            </div>
+</a>
 
-        </div>
+</div>
 
-        <div class="col-lg-4">
+<div class="col-md-2">
 
-            <div class="card shadow">
+<a href="/vehicles/" class="btn btn-outline-success w-100">
 
-                <div class="card-header">
+Vehicles
 
-                    <h4>System Status</h4>
+</a>
 
-                </div>
+</div>
 
-                <div class="card-body">
+<div class="col-md-2">
 
-                    <table class="table">
+<a href="/trips/" class="btn btn-outline-warning w-100">
 
-                        <tr>
-                            <td>Database</td>
-                            <td class="text-success fw-bold">Online</td>
-                        </tr>
+Trips
 
-                        <tr>
-                            <td>Fleet Status</td>
-                            <td class="text-success fw-bold">Active</td>
-                        </tr>
+</a>
 
-                        <tr>
-                            <td>Server</td>
-                            <td class="text-success fw-bold">Running</td>
-                        </tr>
+</div>
 
-                        <tr>
-                            <td>Version</td>
-                            <td>1.0 Professional</td>
-                        </tr>
+<div class="col-md-3">
 
-                    </table>
+<a href="/fuel/" class="btn btn-outline-info w-100">
 
-                </div>
+Fuel Records
 
-            </div>
+</a>
 
-        </div>
+</div>
 
-    </div>
+<div class="col-md-3">
 
+<a href="/maintenance/" class="btn btn-outline-danger w-100">
+
+Maintenance
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-lg-8">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+<h4>📊 Fleet Analytics</h4>
+
+</div>
+
+<div class="card-body">
+
+<canvas id="fleetChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+<h4>🚍 Fleet Overview</h4>
+
+</div>
+
+<div class="card-body">
+
+<canvas id="pieChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+window.onload=function(){
+
+const fleet=document.getElementById("fleetChart");
+
+const pie=document.getElementById("pieChart");
+
+new Chart(fleet,{
+
+type:"bar",
+
+data:{
+
+labels:["Drivers","Vehicles","Trips","Fuel","Maintenance"],
+
+datasets:[{
+
+label:"Records",
+
+data:[
+
+{{ total_drivers }},
+
+{{ total_vehicles }},
+
+{{ total_trips }},
+
+{{ total_fuel }},
+
+{{ total_maintenance }}
+
+],
+
+backgroundColor:[
+
+"#0d6efd",
+
+"#198754",
+
+"#ffc107",
+
+"#0dcaf0",
+
+"#dc3545"
+
+],
+
+borderRadius:10
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+maintainAspectRatio:false,
+
+plugins:{
+
+legend:{
+
+display:false
+
+}
+
+}
+
+}
+
+});
+
+new Chart(pie,{
+
+type:"doughnut",
+
+data:{
+
+labels:["Drivers","Vehicles","Trips","Fuel","Maintenance"],
+
+datasets:[{
+
+data:[
+
+{{ total_drivers }},
+
+{{ total_vehicles }},
+
+{{ total_trips }},
+
+{{ total_fuel }},
+
+{{ total_maintenance }}
+
+],
+
+backgroundColor:[
+
+"#0d6efd",
+
+"#198754",
+
+"#ffc107",
+
+"#0dcaf0",
+
+"#dc3545"
+
+],
+
+borderWidth:0
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+maintainAspectRatio:false
+
+}
+
+});
+
+}
+
+</script>
 </div>
 
 {% endblock %}
