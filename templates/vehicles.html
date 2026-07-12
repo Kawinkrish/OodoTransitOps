@@ -2,12 +2,16 @@
 
 {% block content %}
 
-<div class="d-flex justify-content-between mb-4">
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between mb-3">
 
 <h2>Vehicles</h2>
 
-<a href="/vehicles/add" class="btn btn-success">
-Add Vehicle
+<a href="{{ url_for('vehicles.add') }}" class="btn btn-success">
+
++ Add Vehicle
+
 </a>
 
 </div>
@@ -40,21 +44,31 @@ Add Vehicle
 <tr>
 
 <td>{{ vehicle.id }}</td>
+
 <td>{{ vehicle.vehicle_number }}</td>
+
 <td>{{ vehicle.vehicle_type }}</td>
+
 <td>{{ vehicle.brand }}</td>
+
 <td>{{ vehicle.status }}</td>
 
 <td>
 
-<a href="/vehicles/edit/{{ vehicle.id }}" class="btn btn-warning btn-sm">
+<a href="{{ url_for('vehicles.edit', id=vehicle.id) }}" class="btn btn-warning btn-sm">
+
 Edit
+
 </a>
 
-<a href="/vehicles/delete/{{ vehicle.id }}"
+<a href="{{ url_for('vehicles.delete', id=vehicle.id) }}"
+
 class="btn btn-danger btn-sm"
-onclick="return confirm('Delete this vehicle?')">
+
+onclick="return confirm('Delete Vehicle?')">
+
 Delete
+
 </a>
 
 </td>
@@ -66,6 +80,8 @@ Delete
 </tbody>
 
 </table>
+
+</div>
 
 </div>
 

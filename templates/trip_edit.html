@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>Edit Trip</h2>
+
+<form method="POST">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<label>Driver</label>
+
+<select class="form-select mb-3" name="driver_id">
+
+{% for d in drivers %}
+<option value="{{ d.id }}" {% if d.id == trip.driver_id %}selected{% endif %}>
+{{ d.name }}
+</option>
+{% endfor %}
+
+</select>
+
+<label>Vehicle</label>
+
+<select class="form-select mb-3" name="vehicle_id">
+
+{% for v in vehicles %}
+<option value="{{ v.id }}" {% if v.id == trip.vehicle_id %}selected{% endif %}>
+{{ v.vehicle_number }}
+</option>
+{% endfor %}
+
+</select>
+
+<input
+class="form-control mb-3"
+name="source"
+value="{{ trip.source }}"
+required>
+
+<input
+class="form-control mb-3"
+name="destination"
+value="{{ trip.destination }}"
+required>
+
+<input
+type="number"
+step="0.1"
+class="form-control mb-3"
+name="distance"
+value="{{ trip.distance }}"
+required>
+
+<select class="form-select mb-3" name="status">
+
+<option {% if trip.status=='Scheduled' %}selected{% endif %}>Scheduled</option>
+<option {% if trip.status=='Running' %}selected{% endif %}>Running</option>
+<option {% if trip.status=='Completed' %}selected{% endif %}>Completed</option>
+
+</select>
+
+<button class="btn btn-primary">
+
+Update Trip
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

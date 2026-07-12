@@ -2,7 +2,20 @@
 
 {% block content %}
 
-<h2 class="mb-4">Fuel Records</h2>
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between mb-3">
+
+<h2>Fuel Records</h2>
+
+<a href="{{ url_for('fuel.add') }}"
+class="btn btn-success">
+
++ Add Fuel
+
+</a>
+
+</div>
 
 <div class="card shadow">
 
@@ -15,9 +28,12 @@
 <tr>
 
 <th>ID</th>
+<th>Vehicle</th>
 <th>Litres</th>
-<th>Price/Litre</th>
+<th>Price/L</th>
 <th>Total</th>
+<th>Station</th>
+<th>Action</th>
 
 </tr>
 
@@ -30,9 +46,27 @@
 <tr>
 
 <td>{{ record.id }}</td>
+
+<td>{{ record.vehicle.vehicle_number }}</td>
+
 <td>{{ record.litres }}</td>
+
 <td>{{ record.price_per_litre }}</td>
+
 <td>{{ record.total_cost }}</td>
+
+<td>{{ record.fuel_station }}</td>
+
+<td>
+
+<a href="{{ url_for('fuel.delete', id=record.id) }}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
 
 </tr>
 
@@ -41,6 +75,8 @@
 </tbody>
 
 </table>
+
+</div>
 
 </div>
 

@@ -42,5 +42,12 @@ class Fuel(db.Model):
         default=datetime.utcnow
     )
 
+    # Relationship to Vehicle
+    vehicle = db.relationship(
+        "Vehicle",
+        backref="fuel_records",
+        lazy=True
+    )
+
     def __repr__(self):
         return f"<Fuel {self.id}>"

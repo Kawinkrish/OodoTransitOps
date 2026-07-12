@@ -2,6 +2,8 @@
 
 {% block content %}
 
+<div class="container mt-4">
+
 <h2>Add Vehicle</h2>
 
 <form method="POST">
@@ -20,7 +22,7 @@
 
 <input class="form-control mb-3" name="capacity" placeholder="Capacity">
 
-<select class="form-control mb-3" name="status">
+<select class="form-select mb-3" name="status">
 
 <option>Available</option>
 <option>On Trip</option>
@@ -39,5 +41,7 @@ Save Vehicle
 </div>
 
 </form>
+
+</div>
 
 {% endblock %}

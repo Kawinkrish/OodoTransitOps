@@ -2,23 +2,34 @@
 
 {% block content %}
 
-<h2 class="mb-4">Trips</h2>
+<div class="d-flex justify-content-between mb-3">
+
+<h2>Trips</h2>
+
+<a href="{{ url_for('trips.add') }}" class="btn btn-success">
+
++ Add Trip
+
+</a>
+
+</div>
 
 <div class="card shadow">
 
 <div class="card-body">
 
-<table class="table table-bordered">
+<table class="table table-hover">
 
 <thead class="table-dark">
 
 <tr>
 
 <th>ID</th>
-<th>Source</th>
-<th>Destination</th>
-<th>Distance</th>
+<th>Driver</th>
+<th>Vehicle</th>
+<th>Route</th>
 <th>Status</th>
+<th>Action</th>
 
 </tr>
 
@@ -31,10 +42,32 @@
 <tr>
 
 <td>{{ trip.id }}</td>
-<td>{{ trip.source }}</td>
-<td>{{ trip.destination }}</td>
-<td>{{ trip.distance }}</td>
+
+<td>{{ trip.driver.name }}</td>
+
+<td>{{ trip.vehicle.vehicle_number }}</td>
+
+<td>{{ trip.source }} → {{ trip.destination }}</td>
+
 <td>{{ trip.status }}</td>
+
+<td>
+
+<a href="{{ url_for('trips.edit', id=trip.id) }}" class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a href="{{ url_for('trips.delete', id=trip.id) }}"
+
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
 
 </tr>
 

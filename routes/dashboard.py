@@ -6,7 +6,6 @@ from models.vehicle import Vehicle
 from models.trip import Trip
 from models.fuel import Fuel
 from models.maintenance import Maintenance
-from models.expense import Expense
 
 dashboard = Blueprint("dashboard", __name__)
 
@@ -20,7 +19,6 @@ def home():
     total_trips = Trip.query.count()
     total_fuel = Fuel.query.count()
     total_maintenance = Maintenance.query.count()
-    total_expenses = Expense.query.count()
 
     return render_template(
         "dashboard.html",
@@ -28,6 +26,5 @@ def home():
         total_vehicles=total_vehicles,
         total_trips=total_trips,
         total_fuel=total_fuel,
-        total_maintenance=total_maintenance,
-        total_expenses=total_expenses
+        total_maintenance=total_maintenance
     )
