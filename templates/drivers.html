@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+<h2>Drivers</h2>
+
+<a href="/drivers/add" class="btn btn-success">
+Add Driver
+</a>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<table class="table table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>License</th>
+<th>Phone</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for driver in drivers %}
+
+<tr>
+
+<td>{{ driver.id }}</td>
+<td>{{ driver.name }}</td>
+<td>{{ driver.license_number }}</td>
+<td>{{ driver.phone }}</td>
+<td>{{ driver.status }}</td>
+
+<td>
+
+<a href="/drivers/edit/{{ driver.id }}"
+class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<a href="/drivers/delete/{{ driver.id }}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Delete this driver?')">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

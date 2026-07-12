@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Trips</h2>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Source</th>
+<th>Destination</th>
+<th>Distance</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for trip in trips %}
+
+<tr>
+
+<td>{{ trip.id }}</td>
+<td>{{ trip.source }}</td>
+<td>{{ trip.destination }}</td>
+<td>{{ trip.distance }}</td>
+<td>{{ trip.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,39 +1,64 @@
-from flask import Flask, render_template
-from flask_login import login_required
-
+from flask import Flask, app
 from config import Config
 
-from utils.db import db, bcrypt, login_manager
+from flask_sqlalchemy import SQLAlchemy
+from flask_bcrypt import Bcrypt
+from flask_login import LoginManager
 
-from routes.auth import auth
+db = SQLAlchemy()
+bcrypt = Bcrypt()
+login_manager = LoginManager()
 
-from models.user import User
-
-app = Flask(__name__)
-
-app.config.from_object(Config)
-
-db.init_app(app)
-bcrypt.init_app(app)
-login_manager.init_app(app)
+login_manager.login_view = "auth.login"
+login_manager.login_message_category = "warning"
 
 
-@login_manager.user_loader
-def load_user(user_id):
-    return User.query.get(int(user_id))
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object(Config)
 
+    db.init_app(app)
+    bcrypt.init_app(app)
+    login_manager.init_app(app)
 
-app.register_blueprint(auth)
+    # ===========================
+    # Import Models
+    # ===========================
+    from models.user import User
+    from models.driver import Driver
+    from models.vehicle import Vehicle
+    from models.trip import Trip
+    from models.fuel import Fuel
+    from models.maintenance import Maintenance
 
+    @login_manager.user_loader
+    def load_user(user_id):
+        return User.query.get(int(user_id))
 
-@app.route("/")
-@login_required
-def dashboard():
-    return render_template("dashboard.html")
+    # ===========================
+    # Register Blueprints
+    # ===========================
+    from routes.auth import auth
+    from routes.dashboard import dashboard
+    from routes.driver import drivers
+    from routes.vehicle import vehicles
+    from routes.trip import trips
+    from routes.fuel import fuel
+    from routes.maintenance import maintenance
 
+    app.register_blueprint(auth)
+    app.register_blueprint(dashboard)
+    app.register_blueprint(drivers)
+    app.register_blueprint(vehicles)
+    app.register_blueprint(trips)
+    app.register_blueprint(fuel)
+    app.register_blueprint(maintenance)
+ 
 
-if __name__ == "__main__":
     with app.app_context():
         db.create_all()
 
-    app.run(debug=True, port=5001)
+    return app
+
+
+app = create_app()

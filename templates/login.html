@@ -1,31 +1,71 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>TransitOps Login</title>
-</head>
+{% block content %}
 
-<body>
+<div class="row justify-content-center">
 
-<h1>TransitOps</h1>
+    <div class="col-md-5">
 
-<form method="POST">
+        <div class="card shadow">
 
-    <label>Email</label><br>
-    <input type="email" name="email" required>
+            <div class="card-header bg-dark text-white text-center">
 
-    <br><br>
+                <h3>Login</h3>
 
-    <label>Password</label><br>
-    <input type="password" name="password" required>
+            </div>
 
-    <br><br>
+            <div class="card-body">
 
-    <button type="submit">
-        Login
-    </button>
+                <form method="POST">
 
-</form>
+                    <div class="mb-3">
 
-</body>
-</html>
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Password</label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <button class="btn btn-primary w-100">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <p class="text-center">
+
+                    New User?
+
+                    <a href="/register">Register</a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

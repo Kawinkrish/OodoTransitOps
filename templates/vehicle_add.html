@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Add Vehicle</h2>
+
+<form method="POST">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<input class="form-control mb-3" name="vehicle_number" placeholder="Vehicle Number" required>
+
+<input class="form-control mb-3" name="vehicle_type" placeholder="Vehicle Type" required>
+
+<input class="form-control mb-3" name="brand" placeholder="Brand">
+
+<input class="form-control mb-3" name="model" placeholder="Model">
+
+<input class="form-control mb-3" name="capacity" placeholder="Capacity">
+
+<select class="form-control mb-3" name="status">
+
+<option>Available</option>
+<option>On Trip</option>
+<option>Maintenance</option>
+
+</select>
+
+<button class="btn btn-success">
+
+Save Vehicle
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+{% endblock %}

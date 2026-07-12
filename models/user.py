@@ -1,26 +1,28 @@
-from utils.db import db
+from app import db
 from flask_login import UserMixin
+from datetime import datetime
+
 
 class User(UserMixin, db.Model):
-
     __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
 
-    name = db.Column(db.String(100))
+    name = db.Column(db.String(100), nullable=False)
 
-    email = db.Column(db.String(100), unique=True)
+    email = db.Column(db.String(120), unique=True, nullable=False)
 
-    password = db.Column(db.String(255))
+    password = db.Column(db.String(255), nullable=False)
 
     role = db.Column(
-        db.Enum(
-            "Fleet Manager",
-            "Driver",
-            "Safety Officer",
-            "Financial Analyst"
-        )
+        db.String(30),
+        default="Dispatcher"
     )
 
-    def get_id(self):
-        return str(self.id)
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow
+    )
+
+    def __repr__(self):
+        return f"<User {self.name}>"
