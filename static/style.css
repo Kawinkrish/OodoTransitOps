@@ -244,3 +244,44 @@ h1,h2,h3,h4,h5{
     font-weight:700;
 
 }
+/* ===== FORCE DARK TABLES ===== */
+
+.dark-mode table,
+.dark-mode .table,
+.dark-mode .table-responsive{
+    background:#1f1f1f !important;
+}
+
+.dark-mode table tbody,
+.dark-mode .table tbody{
+    background:#1f1f1f !important;
+}
+
+.dark-mode table tbody tr,
+.dark-mode .table tbody tr{
+    background:#1f1f1f !important;
+}
+
+.dark-mode table tbody td,
+.dark-mode .table tbody td{
+    background:#1f1f1f !important;
+    color:#ffffff !important;
+}
+
+.dark-mode table tbody th{
+    background:#1f1f1f !important;
+    color:#ffffff !important;
+}
+
+.dark-mode table thead th{
+    background:#2b2b2b !important;
+    color:#ffffff !important;
+}
+
+.dark-mode .card-body{
+    background:#1f1f1f !important;
+}
+
+.dark-mode .card{
+    background:#1f1f1f !important;
+}
